@@ -1,0 +1,32 @@
+Box-Attention (Best)
+Architecture:
+local_box → GRU → local_context → GRU → pose → GRU → [concat box, apply attention] → GRU → speed → GRU → Dense(output)
+
+
+
+2. Pose-Attention
+
+Architecture:
+local_box → GRU → local_context → GRU → [concat pose, apply attention] → GRU → box → GRU → speed → GRU → Dense(output)
+
+
+3. Modality Fusion Attention
+
+Architecture:
+Each modality (local_box, local_context, pose, box, speed) → GRU (separate for each)
+→ [stack modality encodings, apply self-attention across modalities]
+→ mean/fuse → Dense(output)
+
+
+4. Cross-Modal Attention (Temporal)
+Architecture:
+Each modality → GRU (separate, sequences kept)
+→ [at each timestep: cross-attention across modalities]
+→ concatenate attended sequences
+→ final GRU (temporal fusion)
+→ Dense(output)
+
+
+5. Vanilla SF-GRU (No Attention, Baseline)
+Architecture:
+local_box → GRU → local_context → GRU → pose → GRU → box → GRU → speed → GRU → Dense(output)
